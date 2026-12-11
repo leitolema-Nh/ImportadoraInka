@@ -64,10 +64,8 @@ if ($mostrarDocena) {
 } else {
     $heroCant = 1;  $heroPrecio = $pGeneral;
 }
-// Ahorro por unidad frente a comprar una sola
-$ahorro = ($pGeneral > 0 && $heroPrecio < $pGeneral)
-    ? (int)round(($pGeneral - $heroPrecio) / $pGeneral * 100)
-    : 0;
+// No se muestra porcentaje de ahorro: los clientes lo leían como un descuento,
+// y solo es la diferencia entre el precio por unidad y el de cantidad.
 
 // Unidad de venta: solo si aporta algo (no un número suelto)
 $mostrarUnidad = !$mostrarMayor && !$mostrarDocena && mb_strlen($tipoUnidad, 'UTF-8') > 2 && !is_numeric($tipoUnidad);
@@ -110,7 +108,6 @@ $sinFoto = $imagen === '' || substr($imagen, -11) === 'default.jpg';
                 </span>
                 <span class="pcard__price pcard__price--deal">
                     <strong><?= $fmt($heroPrecio) ?></strong> <small>c/u</small>
-                    <?php if ($ahorro >= 5): ?><em class="pcard__save">-<?= $ahorro ?>%</em><?php endif; ?>
                 </span>
                 <span class="pcard__deal">
                     <?php if ($heroCant === 12): ?>

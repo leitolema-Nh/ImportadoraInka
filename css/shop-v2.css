@@ -1331,3 +1331,10 @@ body.shopx-lock {
   font-size: 28px;
   line-height: 32px;
 }
+
+/* Sin etiqueta de porcentaje en la tarjeta: los renglones del precio por
+   cantidad ya no reservan espacio a la derecha. */
+.pcard__box .pcard__price--deal,
+.pcard__box .pcard__deal {
+  padding-right: 0;
+}

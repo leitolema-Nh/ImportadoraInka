@@ -338,11 +338,9 @@ export class ModalModule {
             minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
             maximumFractionDigits: 2
         });
-        const saving = (price) => {
-            const pct = Math.round((general - price) / general * 100);
-            return pct >= 5 ? `<em class="mprice__save">-${pct}%</em>` : '';
-        };
 
+        // Sin etiqueta de porcentaje: los clientes la leían como un descuento,
+        // y solo es la diferencia entre el precio por unidad y el de cantidad.
         const hasMayor = mayor > 0 && mayor !== general;
         const hasDocena = docena > 0 && docena !== general;
 
@@ -350,7 +348,6 @@ export class ModalModule {
         const row = (label, price, { hero = false, detail = '' } = {}) => `
             <div class="mprice__row${hero ? ' mprice__row--hero' : ''}">
                 <span class="mprice__label"><span>${label}</span>${detail ? `<small>${detail}</small>` : ''}</span>
-                ${price < general ? saving(price) : ''}
                 <strong class="mprice__value">${fmt(price)}${hero ? ' <small>c/u</small>' : ''}</strong>
             </div>`;
 

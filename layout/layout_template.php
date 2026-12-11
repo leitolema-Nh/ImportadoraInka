@@ -58,7 +58,7 @@ $base = $paths['baseURL'];
   <link rel="stylesheet" href="<?= $base ?>css/productModal-mobile.css">
   <link rel="stylesheet" href="<?= $base ?>css/productCard.css">
   <!-- Catálogo rediseñado (tarjeta, pestañas, hojas de filtros) -->
-  <link rel="stylesheet" href="<?= $base ?>css/shop-v2.css?v=20261122a">
+  <link rel="stylesheet" href="<?= $base ?>css/shop-v2.css?v=20261210a">
 
   <?= $extraHead ?? '' ?>
 </head>
@@ -247,7 +247,7 @@ $base = $paths['baseURL'];
   <script src="<?= $base ?>js/modules/footer.module.js"></script>
 
   <!-- INIT.JS (último) -->
-  <script src="<?= $base ?>js/init.js?v=20261122a"></script>
+  <script src="<?= $base ?>js/init.js?v=20261210a"></script>
 
   <?= $extraScripts ?? '' ?>
 
